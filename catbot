@@ -1,0 +1,40 @@
+import discord
+from discord.ext import commands
+intents = discord.Intents.default()
+intents.message_content= True
+import random, os
+
+bot=commands.Bot(command_prefix="!", intents=intents)
+
+
+
+@bot.event
+async def on_ready():
+    print(f'se ha iniciado el bot {bot.user}')
+
+@bot.command()
+async def hola(ctx): 
+    await ctx.send (f"hola, ¿como estas?")
+
+@bot.command()
+async def hola(ctx): 
+    images = os.listdir("img")
+    imagenr = random.choise(images)
+    with open(f"img/{imagenr}", "rb") as img:
+        picture = discord.File (img)
+        await ctx.send (file=picture)
+
+@bot.command()
+async def comas(ctx, *, frase):
+    contador = 0
+
+    for caracter in frase:
+        if caracter == ",":
+            contador += 1
+
+    await ctx.send(f"La frase tiene {contador} comas")
+
+
+
+
+bot.run(TOKEN)
